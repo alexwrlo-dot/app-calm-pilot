@@ -1361,6 +1361,13 @@
     }
 
     if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+      var hadController = !!navigator.serviceWorker.controller;
+      var refreshingSw = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || refreshingSw) return;
+        refreshingSw = true;
+        window.location.reload();
+      });
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("./sw.js").then(function (reg) {
           if (reg && reg.update) reg.update();

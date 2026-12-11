@@ -21,27 +21,30 @@
     <div class="orb orb-2"></div>
   </div>
 
-  <!-- CABECERA GLASSMORPHISM -->
+  <!-- CABECERA GLASSMORPHISM COMPACTA (FIJA EN PX + S.O.S. INTEGRADO) -->
   <header class="top-header glass-panel">
     <div class="brand-wrap">
       <img src="./icon.svg" alt="Logo Calma y Dominio" class="brand-logo" />
       <div class="brand-titles">
-        <span class="brand-eyebrow">Suite Cognitivo-Conductual • 8 Módulos</span>
-        <h1 class="brand-name">Calma &amp; Dominio Pro</h1>
+        <span class="brand-eyebrow">8 Módulos • TCC</span>
+        <h1 class="brand-name">Calma &amp; Dominio</h1>
       </div>
     </div>
 
     <div class="header-actions">
+      <button type="button" id="btn-sos-fab" class="sos-header-btn" aria-label="Abrir Brújula S.O.S. en 20 segundos" title="Brújula S.O.S. (20s)">
+        🧭 <span>S.O.S.</span>
+      </button>
       <div class="font-scaler neu-inset" role="group" aria-label="Tamaño de letra">
         <button type="button" class="scale-btn active" data-scale="1" title="Texto normal">A</button>
         <button type="button" class="scale-btn" data-scale="2" title="Texto grande">A+</button>
         <button type="button" class="scale-btn" data-scale="3" title="Texto máximo">A++</button>
       </div>
-      <button type="button" id="btn-theme" class="icon-btn neu-btn" aria-label="Cambiar tema claro u oscuro" title="Tema Claro / Oscuro">
+      <button type="button" id="btn-theme" class="hdr-icon-btn neu-btn" aria-label="Cambiar tema claro u oscuro" title="Tema Claro / Oscuro">
         <span id="theme-icon">🌙</span>
       </button>
-      <button type="button" id="btn-install" class="install-btn neu-btn" aria-label="Instalar aplicación">
-        📲 Instalar
+      <button type="button" id="btn-install" class="hdr-install-btn neu-btn" aria-label="Instalar aplicación" title="Instalar App">
+        📲 <span class="install-lbl">Instalar</span>
       </button>
     </div>
   </header>
@@ -359,11 +362,6 @@
       <strong>Aviso Académico y de Salud:</strong> Entrenador interactivo de estudio y autoevaluación independiente elaborado con redacción original para fines educativos personales; no sustituye la lectura de la bibliografía de referencia ni reemplaza el diagnóstico o tratamiento médico o psicoterapéutico profesional.
     </footer>
   </main>
-
-  <!-- BOTÓN FLOTANTE BRÚJULA S.O.S. -->
-  <button type="button" id="btn-sos-fab" class="sos-fab glass-panel" aria-label="Abrir Brújula S.O.S. en 20 segundos">
-    🧭 <span>S.O.S.</span>
-  </button>
 
   <!-- NAVEGACIÓN INFERIOR GLASSMORPHISM -->
   <nav class="bottom-nav glass-panel" aria-label="Navegación principal">
