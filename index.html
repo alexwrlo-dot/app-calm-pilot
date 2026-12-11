@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e8edf5" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Calma &amp; Dominio" />
+  <meta name="description" content="Entrenador PWA interactivo de regulación del miedo, fobias, toma de decisiones y control de la ansiedad cotidiana." />
+  <title>Calma &amp; Dominio Pro — Regulación de Miedo y Ansiedad</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- CABECERA GLASSMORPHISM -->
+  <header class="top-header glass-panel">
+    <div class="brand-wrap">
+      <img src="./icon.svg" alt="Logo Calma y Dominio" class="brand-logo" />
+      <div class="brand-titles">
+        <span class="brand-eyebrow">Suite Cognitivo-Conductual • 8 Módulos</span>
+        <h1 class="brand-name">Calma &amp; Dominio Pro</h1>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="font-scaler neu-inset" role="group" aria-label="Tamaño de letra">
+        <button type="button" class="scale-btn active" data-scale="1" title="Texto normal">A</button>
+        <button type="button" class="scale-btn" data-scale="2" title="Texto grande">A+</button>
+        <button type="button" class="scale-btn" data-scale="3" title="Texto máximo">A++</button>
+      </div>
+      <button type="button" id="btn-theme" class="icon-btn neu-btn" aria-label="Cambiar tema claro u oscuro" title="Tema Claro / Oscuro">
+        <span id="theme-icon">🌙</span>
+      </button>
+      <button type="button" id="btn-install" class="install-btn neu-btn" aria-label="Instalar aplicación">
+        📲 Instalar
+      </button>
+    </div>
+  </header>
+
+  <!-- BUSCADOR GLOBAL Y FILTRO POR CAPÍTULO -->
+  <section class="context-bar">
+    <div class="search-box neu-inset">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="global-search" placeholder="Buscar fobia, cronofobia, pánico, decisiones, espejo..." autocomplete="off" />
+      <button type="button" id="btn-clear-search" class="clear-btn hidden" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+    <div id="search-results" class="search-results glass-panel hidden" aria-live="polite"></div>
+
+    <div class="chapter-filter-row" id="chapter-pills" role="tablist" aria-label="Filtrar por capítulo"></div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="app-main" id="app-main">
+    <!-- VISTA 1: INICIO & RUTA DE ANDAMIAJE -->
+    <section id="view-inicio" class="view-section active" aria-labelledby="heading-inicio">
+      <div class="hero-card neu-card">
+        <div class="hero-badge">Entrenamiento Práctico Basado en Evidencia</div>
+        <h2 id="heading-inicio" class="hero-title">Desactiva la respuesta de miedo, decide con firmeza y recupera el control diario</h2>
+        <p class="hero-desc">
+          Domina los 8 módulos completos: diferencia psicofisiológica entre miedo y ansiedad, las 5 raíces universales, protocolos contra el temor a la pérdida, asertividad interpersonal, gimnasia de 10→20 decisiones, superación de la cronofobia, técnica escénica del espejo y blindaje antirrecaídas.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="primary-btn neu-btn-accent" id="btn-hero-sos">
+            🧭 Brújula S.O.S. (20s)
+          </button>
+          <button type="button" class="secondary-btn neu-btn" data-goto="guia">
+            📖 Abrir Guía Magistral →
+          </button>
+        </div>
+
+        <div class="stats-strip neu-inset">
+          <div class="stat-item">
+            <span class="stat-val" id="stat-dominadas">0/64</span>
+            <span class="stat-lbl">Tarjetas dominadas</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-secciones">0%</span>
+            <span class="stat-lbl">Temario leído</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-racha">0 ★</span>
+            <span class="stat-lbl">Racha estrellas</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-mejor-test">—</span>
+            <span class="stat-lbl">Mejor test</span>
+          </div>
+        </div>
+        <div class="progress-track neu-inset" aria-label="Progreso global de dominio">
+          <div class="progress-fill" id="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- REPRODUCTOR DUAL DE RESUMEN DE AUDIO (MP3 NOTEBOOKLM + NARRADOR INTEGRADO) -->
+      <div class="audio-card neu-card">
+        <div class="card-header-inline">
+          <div>
+            <span class="eyebrow-tag">Codificación Dual Auditiva</span>
+            <h3 class="card-title">🎧 Resumen de Audio &amp; Narrador Integrado</h3>
+          </div>
+          <div style="display:flex;gap:0.4rem;align-items:center">
+            <label for="audio-file-input" class="pill-btn neu-btn" style="cursor:pointer;display:inline-flex;align-items:center" title="Cargar MP3 desde tu dispositivo">📂 Cargar MP3</label>
+            <input type="file" id="audio-file-input" accept="audio/*" class="hidden" />
+            <button type="button" id="btn-audio-speed" class="pill-btn neu-btn" title="Velocidad de reproducción">1x</button>
+          </div>
+        </div>
+        <audio id="audio-el" preload="none"></audio>
+        <div class="audio-controls-row">
+          <button type="button" id="btn-audio-back" class="icon-btn neu-btn" aria-label="Retroceder 15 segundos">-15s</button>
+          <button type="button" id="btn-audio-play" class="play-main-btn neu-btn-accent" aria-label="Reproducir o pausar">▶</button>
+          <button type="button" id="btn-audio-fwd" class="icon-btn neu-btn" aria-label="Adelantar 15 segundos">+15s</button>
+          <div class="audio-slider-wrap">
+            <input type="range" id="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="Progreso del audio" />
+            <div class="audio-time-row">
+              <span id="audio-current">00:00</span>
+              <span id="audio-duration">Narrador listo</span>
+            </div>
+          </div>
+        </div>
+        <p id="audio-status" class="helper-note">
+          Pulsa ▶ para escuchar la síntesis narrada o carga tu podcast de NotebookLM (<code>./audio/resumen.mp3</code> o botón 📂 Cargar MP3).
+        </p>
+        <div class="tts-bar">
+          <select id="tts-chapter-select" class="neu-select" aria-label="Elegir capítulo para narración por voz"></select>
+          <button type="button" id="btn-tts-play" class="pill-btn neu-btn">🔊 Narrar Capítulo</button>
+          <button type="button" id="btn-tts-stop" class="pill-btn neu-btn">⏹ Detener</button>
+        </div>
+      </div>
+
+      <!-- RUTA DE ANDAMIAJE EN 3 NIVELES -->
+      <div class="section-block">
+        <h3 class="section-heading">Ruta de Andamiaje Pedagógico (3 Niveles)</h3>
+        <div class="scaffold-grid">
+          <article class="scaffold-card neu-card">
+            <span class="level-pill lvl-1">Nivel 1 • Cap. 1 y 2</span>
+            <h4>Fundamentos y Diagnóstico</h4>
+            <p>Diferencia clínica miedo vs. ansiedad, los 12 síntomas somáticos, impacto orgánico crónico, las 10 fobias, los 5 miedos raíz de Albrecht, pánico y los 4 trastornos clínicos.</p>
+          </article>
+          <article class="scaffold-card neu-card">
+            <span class="level-pill lvl-2">Nivel 2 • Cap. 3, 4 y 5</span>
+            <h4>Pérdida, Relaciones y Decisiones</h4>
+            <p>Protocolo de 5 pasos ante la pérdida (racha de aversión positiva), antropofobia vs. fobia social, asertividad con lenguaje «Yo» y cuota de 10→20 decisiones firmes.</p>
+          </article>
+          <article class="scaffold-card neu-card">
+            <span class="level-pill lvl-3">Nivel 3 • Cap. 6, 7 y 8</span>
+            <h4>Futuro, Exposición y Blindaje</h4>
+            <p>Detección de 10 signos de cronofobia, círculo de control, raíz única del miedo al ridículo, técnica del espejo y los 4 pilares permanentes antirrecaída.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ESTADO DE LOS 8 MÓDULOS CARGADOS -->
+      <div class="section-block">
+        <h3 class="section-heading">Módulos Temáticos Activos (Toca cualquiera para abrirlo)</h3>
+        <div id="loaded-chapters-grid" class="chapters-status-grid"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: GUÍA MAGISTRAL + PROTOCOLOS + GLOSARIO -->
+    <section id="view-guia" class="view-section" aria-labelledby="heading-guia">
+      <div class="subnav-tabs neu-inset" role="tablist">
+        <button type="button" class="subtab-btn active" data-subview="temario">📚 Temario</button>
+        <button type="button" class="subtab-btn" data-subview="practicas">🛠️ Protocolos</button>
+        <button type="button" class="subtab-btn" data-subview="glosario">🔤 Glosario</button>
+      </div>
+
+      <div id="sub-temario" class="subview-pane active">
+        <div class="pane-header">
+          <h2 id="heading-guia">Guía Magistral Exhaustiva (Capítulos 1 al 8)</h2>
+          <p class="helper-note">Despliega cada apartado para estudiar tablas diferenciales, criterios clínicos y perlas operativas.</p>
+        </div>
+        <div id="temario-container" class="accordion-list"></div>
+      </div>
+
+      <div id="sub-practicas" class="subview-pane">
+        <div class="pane-header">
+          <h2>Protocolos Operativos Paso a Paso</h2>
+          <div class="filter-pills-row" id="practicas-filter">
+            <button type="button" class="pill-btn neu-btn active" data-pcat="all">Todos</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Diagnóstico">Diagnóstico</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Regulación">Regulación</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Conductual">Conductual</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Asertividad">Asertividad</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Cognitiva">Cognitiva</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Exposición">Exposición</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Mantenimiento">Mantenimiento</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Emergencia">Emergencia</button>
+            <button type="button" class="pill-btn neu-btn" data-pcat="Resiliencia">Resiliencia</button>
+          </div>
+        </div>
+        <div id="practicas-container" class="cards-stack"></div>
+      </div>
+
+      <div id="sub-glosario" class="subview-pane">
+        <div class="pane-header">
+          <h2>Glosario Clínico y Conductual (24 Términos)</h2>
+        </div>
+        <div id="glosario-container" class="glossary-grid"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: ESTUDIO MULTIMODAL (64 TARJETAS LEITNER + 32 SLIDES + 9 MAPAS MENTALES) -->
+    <section id="view-estudio" class="view-section" aria-labelledby="heading-estudio">
+      <div class="subnav-tabs neu-inset" role="tablist">
+        <button type="button" class="subtab-btn active" data-estview="tarjetas">🗂️ Tarjetas</button>
+        <button type="button" class="subtab-btn" data-estview="slides">📽️ Diapositivas</button>
+        <button type="button" class="subtab-btn" data-estview="mapa">🌿 Mapa Mental</button>
+      </div>
+
+      <div id="est-tarjetas" class="estview-pane active">
+        <div class="filter-pills-row" id="leitner-filters">
+          <button type="button" class="pill-btn neu-btn active" data-lfilter="all">Todas</button>
+          <button type="button" class="pill-btn neu-btn" data-lfilter="repasar">Pendientes</button>
+          <button type="button" class="pill-btn neu-btn" data-lfilter="duda">Con duda</button>
+          <button type="button" class="pill-btn neu-btn" data-lfilter="dominada">Dominadas</button>
+          <button type="button" class="pill-btn neu-btn" data-lfilter="fav">★ Fijadas</button>
+        </div>
+        <div class="flashcard-stage" id="flashcard-stage"></div>
+      </div>
+
+      <div id="est-slides" class="estview-pane">
+        <div class="slides-topbar">
+          <span id="slide-counter" class="badge-pill neu-inset">1 / 32</span>
+          <div class="slides-nav-btns">
+            <button type="button" id="btn-slide-prev" class="icon-btn neu-btn" aria-label="Diapositiva anterior">←</button>
+            <button type="button" id="btn-slide-next" class="icon-btn neu-btn" aria-label="Siguiente diapositiva">→</button>
+          </div>
+        </div>
+        <div id="slides-track" class="slides-carousel" aria-live="polite"></div>
+      </div>
+
+      <div id="est-mapa" class="estview-pane">
+        <div class="mindmap-toolbar">
+          <select id="mindmap-select" class="neu-select" aria-label="Seleccionar mapa mental"></select>
+          <div class="zoom-controls">
+            <button type="button" id="btn-map-out" class="icon-btn neu-btn" title="Alejar">−</button>
+            <button type="button" id="btn-map-reset" class="pill-btn neu-btn" title="Restablecer zoom">100%</button>
+            <button type="button" id="btn-map-in" class="icon-btn neu-btn" title="Acercar">+</button>
+            <button type="button" id="btn-map-expand" class="pill-btn neu-btn" title="Contraer o expandir ramas">Contraer</button>
+          </div>
+        </div>
+        <p class="helper-note">9 mapas interactivos offline (1 Global + 8 por capítulo). Toca cualquier nodo con número para abrir o plegar.</p>
+        <div class="mindmap-viewport neu-inset" id="mindmap-viewport">
+          <div id="mindmap-canvas" class="mindmap-canvas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: SIMULADOR DE CASOS (40 PREGUNTAS) -->
+    <section id="view-test" class="view-section" aria-labelledby="heading-test">
+      <div class="quiz-header-card neu-card">
+        <div class="card-header-inline">
+          <div>
+            <span class="eyebrow-tag">Banco de 40 Casos Clínicos y Cotidianos</span>
+            <h2 id="heading-test" class="card-title">Simulador de Evaluación</h2>
+          </div>
+          <span id="quiz-timer" class="timer-pill neu-inset hidden">10:00</span>
+        </div>
+        <div class="quiz-mode-row">
+          <button type="button" class="pill-btn neu-btn active" data-qmode="estudio">Modo Estudio (Explicación inmediata)</button>
+          <button type="button" class="pill-btn neu-btn" data-qmode="examen">Modo Examen (15 preguntas con reloj)</button>
+        </div>
+        <button type="button" id="btn-start-quiz" class="primary-btn neu-btn-accent full-w">🔄 Generar Nuevo Cuestionario</button>
+      </div>
+
+      <div id="quiz-stage" class="quiz-stage"></div>
+
+      <div class="neu-card history-card">
+        <h3 class="card-title">Historial de Evaluaciones</h3>
+        <div id="quiz-history" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: LABORATORIO PRÁCTICO -->
+    <section id="view-lab" class="view-section" aria-labelledby="heading-lab">
+      <!-- MARCAPASOS DE RESPIRACIÓN SIMÉTRICA 4x4 -->
+      <div class="neu-card timer-lab-card">
+        <span class="eyebrow-tag">Regulación Autonómica (Cap. 3 y Cap. 6)</span>
+        <h2 id="heading-lab" class="card-title">🫁 Marcapasos de Respiración Simétrica 4-4</h2>
+        <p class="helper-note">Inhala 4 segundos y exhala 4 segundos para cortar la cascada de adrenalina antes de decidir o explorar tus miedos.</p>
+
+        <div class="breath-stage neu-inset">
+          <span id="breath-timer-lbl" class="level-pill lvl-1">Sesión de 03:00 min</span>
+          <div id="breath-circle" class="breath-circle">Listo</div>
+          <p id="breath-guide-txt" class="helper-note" style="margin:0">Pulsa Iniciar para activar el guía visual y acústico suave.</p>
+        </div>
+
+        <div class="timer-btns-row">
+          <button type="button" id="btn-breath-toggle" class="primary-btn neu-btn-accent">▶ Iniciar Respiración</button>
+          <button type="button" id="btn-breath-reset" class="secondary-btn neu-btn">↺ Reiniciar (3 min)</button>
+        </div>
+      </div>
+
+      <!-- ENTRENADOR DE RACHA DE ESTRELLAS Y CUOTA DE 10->20 DECISIONES -->
+      <div class="neu-card momentum-card">
+        <span class="eyebrow-tag">Aversión a la Pérdida Positiva &amp; Firmeza Ejecutiva</span>
+        <h3 class="card-title">⭐ Racha de Momentum y Gimnasia de Decisiones</h3>
+        <div class="momentum-grid">
+          <div class="neu-inset momentum-box">
+            <strong>Racha Diaria de Estrellas (Cap. 3)</strong>
+            <div class="big-counter" id="streak-count-val">0 ★</div>
+            <p class="helper-note" id="streak-last-lbl">Marca tu estrella al cumplir una acción valiosa hoy.</p>
+            <button type="button" id="btn-add-star" class="neu-btn full-w">★ Marcar Estrella de Hoy</button>
+          </div>
+          <div class="neu-inset momentum-box">
+            <strong>Cuota de Decisiones Hoy (Cap. 5)</strong>
+            <div class="big-counter"><span id="dec-today-val">0</span> / <span id="dec-goal-val">10</span></div>
+            <p class="helper-note">Entrena 10 decisiones firmes al día y luego duplica a 20.</p>
+            <div class="timer-btns-row">
+              <button type="button" id="btn-add-dec" class="neu-btn-accent" style="flex:1">+1 Decisión</button>
+              <button type="button" id="btn-toggle-dec-goal" class="neu-btn">Meta 10/20</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTUDIO DE FICHAS PRIVADAS EXPORTABLES A WHATSAPP -->
+      <div class="neu-card journal-card">
+        <span class="eyebrow-tag">Cuaderno Operativo • Guardado 100% Privado Local</span>
+        <h3 class="card-title">📝 Generador de Fichas Prácticas</h3>
+
+        <label class="field-label" for="lab-template">Selecciona la herramienta del libro:</label>
+        <select id="lab-template" class="neu-select full-w">
+          <option value="perdida">1. Inventario «¿Qué temo perder?» + Filtro de Intención (Cap. 3)</option>
+          <option value="asertividad">2. Matriz de Ganancias + Guion Asertivo con «Yo» (Cap. 4)</option>
+          <option value="cronofobia">3. Círculo de Control + Reto contra la Cronofobia (Cap. 6)</option>
+          <option value="nocturna">4. Bitácora Nocturna de Buenas Acciones y Victorias (Cap. 8)</option>
+        </select>
+
+        <div id="lab-prompts-box" class="perla-box"></div>
+
+        <label class="field-label" for="lab-title">Título o situación concreta:</label>
+        <input type="text" id="lab-title" class="neu-input full-w" placeholder="Ej. Conversación con mi supervisor / Meta profesional del mes" />
+
+        <label class="field-label" for="lab-content">Desarrollo personal:</label>
+        <textarea id="lab-content" rows="5" class="neu-textarea full-w"></textarea>
+
+        <div class="lab-actions-grid" style="margin-top:0.75rem">
+          <button type="button" id="btn-lab-save" class="primary-btn neu-btn-accent">💾 Guardar en Celular</button>
+          <button type="button" id="btn-lab-copy" class="secondary-btn neu-btn">📋 Copiar</button>
+          <button type="button" id="btn-lab-wa" class="secondary-btn neu-btn">📲 Enviar a WhatsApp</button>
+        </div>
+
+        <h4 style="margin:1.1rem 0 0.4rem">Mis Registros Guardados (<span id="saved-notes-count">0</span>)</h4>
+        <div id="saved-notes-list" class="saved-notes-list"></div>
+      </div>
+    </section>
+
+    <footer class="legal-footer neu-inset">
+      <strong>Aviso Académico y de Salud:</strong> Entrenador interactivo de estudio y autoevaluación independiente elaborado con redacción original para fines educativos personales; no sustituye la lectura de la bibliografía de referencia ni reemplaza el diagnóstico o tratamiento médico o psicoterapéutico profesional.
+    </footer>
+  </main>
+
+  <!-- BOTÓN FLOTANTE BRÚJULA S.O.S. -->
+  <button type="button" id="btn-sos-fab" class="sos-fab glass-panel" aria-label="Abrir Brújula S.O.S. en 20 segundos">
+    🧭 <span>S.O.S.</span>
+  </button>
+
+  <!-- NAVEGACIÓN INFERIOR GLASSMORPHISM -->
+  <nav class="bottom-nav glass-panel" aria-label="Navegación principal">
+    <button type="button" class="nav-tab active" data-view="inicio">
+      <span class="nav-ico">🏠</span>
+      <span class="nav-txt">Inicio</span>
+    </button>
+    <button type="button" class="nav-tab" data-view="guia">
+      <span class="nav-ico">📖</span>
+      <span class="nav-txt">Guía</span>
+    </button>
+    <button type="button" class="nav-tab" data-view="estudio">
+      <span class="nav-ico">🧠</span>
+      <span class="nav-txt">Estudio</span>
+    </button>
+    <button type="button" class="nav-tab" data-view="test">
+      <span class="nav-ico">🎯</span>
+      <span class="nav-txt">Test</span>
+    </button>
+    <button type="button" class="nav-tab" data-view="lab">
+      <span class="nav-ico">⚡</span>
+      <span class="nav-txt">Práctica</span>
+    </button>
+  </nav>
+
+  <!-- MODAL BRÚJULA S.O.S. 6 ESCENARIOS CRÍTICOS -->
+  <div id="modal-sos" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+    <div class="modal-sheet glass-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow-tag">Intervención Rápida en 20 Segundos</span>
+          <h2 id="sos-title">🧭 Brújula S.O.S. Antiansiedad</h2>
+        </div>
+        <button type="button" id="btn-close-sos" class="icon-btn neu-btn" aria-label="Cerrar Brújula">✕</button>
+      </div>
+      <p class="helper-note">Toca el bloqueo exacto que estás enfrentando ahora mismo:</p>
+      <div class="sos-grid" id="sos-buttons"></div>
+      <div id="sos-response" class="sos-response neu-card"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GUÍA DE INSTALACIÓN PWA -->
+  <div id="modal-ios" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ios-title">
+    <div class="modal-sheet glass-panel">
+      <div class="modal-head">
+        <h2 id="ios-title">📲 Cómo instalar esta App en tu dispositivo</h2>
+        <button type="button" id="btn-close-ios" class="icon-btn neu-btn" aria-label="Cerrar guía">✕</button>
+      </div>
+      <p class="helper-note">Una vez publicada en tu enlace seguro HTTPS (Cloudflare Pages / GitHub Pages):</p>
+      <ul>
+        <li><strong>En Android (Chrome / Edge):</strong> Toca este botón <em>Instalar</em> o el menú <strong>⋮ → Instalar aplicación</strong>.</li>
+        <li><strong>En iPhone / iPad (Safari):</strong> Toca <strong>Compartir</strong> (cuadrado con flecha) → <strong>«Agregar a pantalla de inicio»</strong>.</li>
+        <li><strong>En PC / Mac (Chrome / Edge):</strong> Haz clic en el ícono de instalación en el extremo derecho de la barra de direcciones.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast glass-panel hidden" role="status" aria-live="polite"></div>
+
+  <script>window.PWA_CHAPTERS = window.PWA_CHAPTERS || [];</script>
+  <script src="./data/cap1.js"></script>
+  <script src="./data/cap2.js"></script>
+  <script src="./data/cap3.js"></script>
+  <script src="./data/cap4.js"></script>
+  <script src="./data/cap5.js"></script>
+  <script src="./data/cap6.js"></script>
+  <script src="./data/cap7.js"></script>
+  <script src="./data/cap8.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

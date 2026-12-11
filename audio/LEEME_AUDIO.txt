@@ -1,0 +1,4 @@
+Coloca en esta carpeta tu archivo de resumen de audio generado con NotebookLM convertido a MP3 (64 kbps, canal mono, peso menor a 25 MB) con el nombre exacto:
+resumen.mp3
+
+Nota: Incluso sin este archivo, la PWA ya cuenta con un Narrador Integrado de Síntesis de Voz por capítulo listo para funcionar offline.

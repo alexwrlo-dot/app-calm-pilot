@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Calma y Dominio Pro">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)" />
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#5eead4" stroke-opacity="0.26" stroke-width="8" />
+  <path d="M256 96 L384 150 V254 C384 340 328 404 256 428 C184 404 128 340 128 254 V150 Z" fill="none" stroke="url(#shieldGrad)" stroke-width="22" stroke-linejoin="round" />
+  <path d="M256 164 L282 230 L348 256 L282 282 L256 348 L230 282 L164 256 L230 230 Z" fill="url(#shieldGrad)" />
+  <circle cx="256" cy="256" r="20" fill="#0f172a" />
+</svg>

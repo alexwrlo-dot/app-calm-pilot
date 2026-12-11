@@ -1,0 +1,26 @@
+{
+  "name": "Calma & Dominio Pro — Entrenador contra el Miedo y la Ansiedad",
+  "short_name": "Calma & Dominio",
+  "description": "Suite PWA interactiva de regulación del miedo, fobias, toma de decisiones y control de la ansiedad con pedagogía científica.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8edf5",
+  "theme_color": "#0f766e",
+  "lang": "es-EC",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
