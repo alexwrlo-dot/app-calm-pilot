@@ -1353,9 +1353,18 @@
     $("#btn-close-ios").addEventListener("click", function () { iosModal.classList.add("hidden"); });
     iosModal.addEventListener("click", function (e) { if (e.target === iosModal) iosModal.classList.add("hidden"); });
 
+    if (window.location.protocol.indexOf("http") === 0 && window.location.pathname.slice(-11) === "/index.html") {
+      try {
+        var cleanPath = window.location.pathname.slice(0, -10) + window.location.search + window.location.hash;
+        window.history.replaceState(null, "", cleanPath);
+      } catch (e) {}
+    }
+
     if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
+        navigator.serviceWorker.register("./sw.js").then(function (reg) {
+          if (reg && reg.update) reg.update();
+        }).catch(function () {});
       });
     }
   }
